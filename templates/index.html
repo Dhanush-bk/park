@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ParkMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Parking operations</p>
+          <h1>ParkMate</h1>
+        </div>
+        <div class="clock" id="clock">--:--</div>
+      </section>
+
+      <section class="metrics" id="metrics">
+        <article class="metric">
+          <span>Total parked</span>
+          <strong id="active-total">0</strong>
+        </article>
+        <article class="metric">
+          <span>Two wheeler slots</span>
+          <strong id="two-wheeler-slots">0</strong>
+        </article>
+        <article class="metric">
+          <span>Four wheeler slots</span>
+          <strong id="four-wheeler-slots">0</strong>
+        </article>
+        <article class="metric">
+          <span>Total revenue</span>
+          <strong id="revenue">₹0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form class="panel" id="check-in-form">
+          <div class="panel-heading">
+            <h2>Check in</h2>
+            <span class="pill">New vehicle</span>
+          </div>
+
+          <label>
+            Vehicle number
+            <input name="plate_number" placeholder="KA 01 AB 1234" autocomplete="off" required>
+          </label>
+
+          <div class="vehicle-toggle" role="radiogroup" aria-label="Vehicle type">
+            <label>
+              <input type="radio" name="vehicle_type" value="two_wheeler" checked>
+              <span>Two Wheeler</span>
+            </label>
+            <label>
+              <input type="radio" name="vehicle_type" value="four_wheeler">
+              <span>Four Wheeler</span>
+            </label>
+          </div>
+
+          <label>
+            Owner name
+            <input name="owner_name" placeholder="Optional">
+          </label>
+
+          <label>
+            Phone
+            <input name="phone" placeholder="Optional">
+          </label>
+
+          <button type="submit">Check in vehicle</button>
+        </form>
+
+        <form class="panel checkout-panel" id="check-out-form">
+          <div class="panel-heading">
+            <h2>Check out</h2>
+            <span class="pill dark">Generate bill</span>
+          </div>
+          <label>
+            Vehicle number
+            <input name="plate_number" placeholder="KA 01 AB 1234" autocomplete="off" required>
+          </label>
+          <button type="submit">Check out vehicle</button>
+          <div class="receipt" id="receipt" hidden></div>
+        </form>
+      </section>
+
+      <section class="lists">
+        <div class="list-header">
+          <h2>Currently parked</h2>
+          <button class="ghost" id="refresh-button" type="button">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Type</th>
+                <th>Slot</th>
+                <th>Owner</th>
+                <th>Parked</th>
+              </tr>
+            </thead>
+            <tbody id="active-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
